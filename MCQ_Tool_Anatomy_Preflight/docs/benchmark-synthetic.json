@@ -1,0 +1,153 @@
+{
+  "kind": "synthetic fixture models, no production speed claim",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCpuCount": 9,
+  "ramGiBVisibleToOS": 9.7,
+  "gpu": "unused",
+  "embedder": "synthetic-concept-search/1",
+  "model": "synthetic-assessor/1",
+  "runs": [
+    {
+      "pages": 175,
+      "questions": 600,
+      "ocrPages": 1,
+      "indexWindows": 5027,
+      "lowOverlapExample": true,
+      "measurements": {
+        "cold": {
+          "elapsed": 8.954,
+          "import": 2.809,
+          "index": 0.114,
+          "indexReused": false,
+          "retrievalSeconds": {
+            "p50": 0.006872,
+            "p95": 0.010678
+          },
+          "decisionSeconds": {
+            "p50": 0.001091,
+            "p95": 0.001635
+          },
+          "perItemSeconds": {
+            "p50": 0.0093,
+            "p95": 0.014295
+          },
+          "counts": {
+            "cached": 0,
+            "widened": 600,
+            "recovered": 0,
+            "correctSupported": 180,
+            "incorrectSupported": 0,
+            "missedSupported": 0,
+            "supported": 180,
+            "unsupported": 420,
+            "review": 0,
+            "pending": 0
+          }
+        },
+        "warm": {
+          "elapsed": 0.786,
+          "import": 0.183,
+          "index": 0.019,
+          "indexReused": true,
+          "retrievalSeconds": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "decisionSeconds": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "perItemSeconds": {
+            "p50": 0.00092,
+            "p95": 0.001186
+          },
+          "counts": {
+            "cached": 600,
+            "widened": 600,
+            "recovered": 0,
+            "correctSupported": 180,
+            "incorrectSupported": 0,
+            "missedSupported": 0,
+            "supported": 180,
+            "unsupported": 420,
+            "review": 0,
+            "pending": 0
+          }
+        }
+      },
+      "ocr": "tesseract 5.5.0:74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b:7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    {
+      "pages": 400,
+      "questions": 3500,
+      "ocrPages": 1,
+      "indexWindows": 11552,
+      "lowOverlapExample": true,
+      "measurements": {
+        "cold": {
+          "elapsed": 76.527,
+          "import": 5.219,
+          "index": 0.203,
+          "indexReused": false,
+          "retrievalSeconds": {
+            "p50": 0.015554,
+            "p95": 0.019737
+          },
+          "decisionSeconds": {
+            "p50": 0.001184,
+            "p95": 0.00158
+          },
+          "perItemSeconds": {
+            "p50": 0.01973,
+            "p95": 0.024548
+          },
+          "counts": {
+            "cached": 0,
+            "widened": 3500,
+            "recovered": 0,
+            "correctSupported": 1050,
+            "incorrectSupported": 0,
+            "missedSupported": 0,
+            "supported": 1050,
+            "unsupported": 2450,
+            "review": 0,
+            "pending": 0
+          }
+        },
+        "warm": {
+          "elapsed": 10.599,
+          "import": 1.173,
+          "index": 0.052,
+          "indexReused": true,
+          "retrievalSeconds": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "decisionSeconds": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "perItemSeconds": {
+            "p50": 0.002534,
+            "p95": 0.003199
+          },
+          "counts": {
+            "cached": 3500,
+            "widened": 3500,
+            "recovered": 0,
+            "correctSupported": 1050,
+            "incorrectSupported": 0,
+            "missedSupported": 0,
+            "supported": 1050,
+            "unsupported": 2450,
+            "review": 0,
+            "pending": 0
+          }
+        }
+      },
+      "ocr": "tesseract 5.5.0:74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b:7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    }
+  ]
+}

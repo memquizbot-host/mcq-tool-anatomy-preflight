@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "platform-export",
+  "type": "object",
+  "properties": {
+    "generatedBy": {
+      "type": "string"
+    },
+    "syllabusBasis": {
+      "type": "string"
+    },
+    "originalQuestionCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "questionCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hasSectionTitles": {
+      "type": "boolean"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string"
+        },
+        "deduplication": {
+          "type": "string"
+        },
+        "errors": {
+          "type": "string"
+        },
+        "selection": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "priority",
+        "deduplication",
+        "errors",
+        "selection"
+      ],
+      "additionalProperties": false
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "required": [
+    "generatedBy",
+    "syllabusBasis",
+    "originalQuestionCount",
+    "questionCount",
+    "hasSectionTitles",
+    "policy",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "question": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "questionNumber": {
+          "type": "string"
+        },
+        "sectionTitle": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "correctAnswerIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correctAnswerText": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "questionNumber",
+        "sectionTitle",
+        "question",
+        "options",
+        "correctAnswerIndex",
+        "correctAnswerText",
+        "explanation"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

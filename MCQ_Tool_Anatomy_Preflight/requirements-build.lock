@@ -1,0 +1,9 @@
+# Windows x64 release tooling for CPython 3.12.
+altgraph==0.17.4
+packaging==26.4
+pefile==2023.2.7
+PyInstaller==6.19.0
+pyinstaller-hooks-contrib==2026.4
+pywin32-ctypes==0.2.3
+setuptools==84.2.1
+wheel==0.48.0

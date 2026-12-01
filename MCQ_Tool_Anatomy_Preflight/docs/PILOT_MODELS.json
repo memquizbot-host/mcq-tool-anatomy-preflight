@@ -1,0 +1,48 @@
+{
+  "comparison": "Qwen2.5 Instruct Q4_K_M with a shared CPU, context, embedding encoder, reranker and OCR runtime",
+  "shared": {
+    "embed": {
+      "file": "bge-small-en-v1.5-f16.gguf",
+      "sha256": "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999",
+      "license": "MIT",
+      "source": "https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf/blob/main/bge-small-en-v1.5-f16.gguf"
+    },
+    "rerank": {
+      "file": "bge-reranker-v2-m3-FP16.gguf",
+      "sha256": "5df93be121c09c43432102ad2b9569d369ccb85c209ca7583e8ccd28f0e41b88",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/blob/main/bge-reranker-v2-m3-FP16.gguf"
+    }
+  },
+  "candidates": [
+    {
+      "id": "qwen-1.5b-q4-k-m",
+      "label": "Qwen2.5 1.5B Instruct Q4_K_M",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen-7b-q4-k-m",
+      "label": "Qwen2.5 7B Instruct Q4_K_M",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+          "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/blob/bb5d59e/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"
+        },
+        {
+          "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+          "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+          "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/blob/bb5d59e/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf"
+        }
+      ]
+    }
+  ]
+}

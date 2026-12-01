@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "model-response",
+  "type": "object",
+  "properties": {
+    "questionId": {
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "candidate",
+        "needs_evidence",
+        "conflict",
+        "verified",
+        "rejected"
+      ]
+    },
+    "polarity": {
+      "enum": [
+        "positive",
+        "negative",
+        "ambiguous"
+      ]
+    },
+    "selectedOptionIndex": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "necessarySpanIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optionJudgments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/optionJudgment"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "maxItems": 2
+    },
+    "missingClaims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "questionId",
+    "outcome",
+    "polarity",
+    "selectedOptionIndex",
+    "necessarySpanIds",
+    "optionJudgments",
+    "steps",
+    "missingClaims",
+    "rationale"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "optionJudgment": {
+      "type": "object",
+      "properties": {
+        "optionIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "judgment": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "unknown"
+          ]
+        },
+        "spanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "optionIndex",
+        "judgment",
+        "spanIds",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "spanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "premiseIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "previousStepIndices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "spanIds",
+        "premiseIds",
+        "previousStepIndices"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

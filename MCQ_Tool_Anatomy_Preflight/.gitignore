@@ -1,0 +1,11 @@
+/tests/local_inputs/
+__pycache__/
+.venv/
+*.pyc
+*.sqlite3*
+/build/
+/dist/
+*.egg-info/
+/release/
+/acceptance-local/
+.venv-windows/

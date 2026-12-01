@@ -1,0 +1,4 @@
+# Test inputs
+The supplied fixture files are original and can be committed. Treat golden expectation files as test oracle artifacts and keep them out of inference payloads. Put the user's original Anatomy book and JSON examples in ignored local_inputs/ when authorized. The original book and banks are not redistributed in this ZIP.
+Use anatomy_review_template.csv to adjudicate real records. There is one independently inspected row. Add labels for at least 29 more source rows before evaluating the pilot. Do not fill them with historical bank answers. Use item IDs, record dissent and include at least one hard example per decision-rule stratum when available.
+The synthetic book and split bank are generated from tools/generate_fixtures.py with reportlab and Pillow. tools/verify_handoff.py requires jsonschema and pypdf. It verifies inputs and schema integrity; acceptance of the application still requires implementing and executing the described suite.

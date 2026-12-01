@@ -1,0 +1,25 @@
+{
+  "bookPages": 4,
+  "questionPdfPages": 3,
+  "pdfExpected": {
+    "101": {"stem": "Which registry marker is listed in the closed registry?", "answer": "Amber", "page": 2, "label": "FINAL 69"},
+    "102": {"firstOption": "Initiate periodic unit inspection.", "answer": "Initiate periodic unit inspection.", "page": 3, "label": "FINAL 69"},
+    "103": {"answer": "Moss", "page": 2, "label": "MID 67"}
+  },
+  "txtExpected": {
+    "20": {"status": "review", "reason": "NONE_PARTIAL"},
+    "21": {"answer": "Amber", "page": 2},
+    "22": {"answerIndex": 3, "page": 2},
+    "23": {"status": "unsupported", "note": "The causal phrase is never supported or contradicted."},
+    "24": {"answer": "7 units", "page": 2, "status": "supported_inferred"},
+    "25": {"answer": "Copper latch", "page": 2, "note": "disable the unit vs shut the apparatus off"},
+    "26": {"answer": "Reset the counter", "page": 3}
+  },
+  "policyOnlyOrderingCases": [
+    {"name": "physical page then line", "input": [[9, 1, 0], [7, 8, 1], [7, 3, 2]], "expectedInputIndices": [2, 1, 0]},
+    {"name": "same line by import", "input": [[7, 3, 6], [7, 3, 2]], "expectedInputIndices": [1, 0]},
+    {"name": "multi-span complete later", "proof": [[7, 5], [9, 3], [12, 1]], "expectedCompletion": [12, 1]},
+    {"name": "independent valid proofs", "proofs": [[[7, 5]], [[4, 3], [9, 7]]], "expectedDefault": [7, 5], "expectedWithLaterReviewSelection": [9, 7]}
+  ],
+  "answerCanary": "KEY_DO_NOT_TRANSMIT_25E4"
+}

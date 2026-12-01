@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "book-grounded-mcq-desktop"
+version = "0.1.0"
+description = "Local, evidence-grounded textbook question review"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pypdfium2==5.13.0",
+    "pypdf==6.21.4",
+    "Pillow==13.0.0",
+    "numpy==2.3.5",
+    "jsonschema==4.26.0",
+    "reportlab==4.4.9",
+    "python-docx==1.2.0",
+]
+[project.scripts]
+mcqdesk = "mcqdesk.__main__:main"
+[tool.setuptools]
+packages = ["mcqdesk"]
+[tool.setuptools.package-data]
+mcqdesk = ["assets/*.json", "assets/*.md"]

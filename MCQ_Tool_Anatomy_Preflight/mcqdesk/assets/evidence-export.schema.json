@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evidence-export",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "projectId": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "book": {
+      "$ref": "#/$defs/book"
+    },
+    "engine": {
+      "$ref": "#/$defs/engine"
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "outline": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "spans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/span"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "unparsed": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fragment"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "revision",
+    "book",
+    "engine",
+    "counts",
+    "outline",
+    "spans",
+    "questions",
+    "unparsed"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "book": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "physicalPages": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "physicalPages"
+      ],
+      "additionalProperties": false
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "extractor": {
+          "type": "string"
+        },
+        "ocr": {
+          "type": "string"
+        },
+        "embedding": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extractor",
+        "ocr",
+        "embedding",
+        "model",
+        "prompt",
+        "policy"
+      ],
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "occurrences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "canonical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "manualOverride": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unparsed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "occurrences",
+        "canonical",
+        "duplicates",
+        "supported",
+        "unsupported",
+        "review",
+        "pending",
+        "manualOverride",
+        "unparsed"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "actualHeading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endExclusive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "toc",
+            "inferred",
+            "human"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unassessed"
+          ]
+        },
+        "printedHint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "parentId",
+        "title",
+        "actualHeading",
+        "start",
+        "endExclusive",
+        "source",
+        "confidence",
+        "printedHint"
+      ],
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "bookSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineRank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "excerpt": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "text",
+            "ocr",
+            "table",
+            "note"
+          ]
+        },
+        "quality": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unassessed"
+          ]
+        },
+        "dependsOnSpanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "bookSha256",
+        "page",
+        "lineRank",
+        "bbox",
+        "excerpt",
+        "source",
+        "quality",
+        "dependsOnSpanIds"
+      ],
+      "additionalProperties": false
+    },
+    "occurrence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "originalNumber": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceLabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rawStem": {
+          "type": "string"
+        },
+        "caseText": {
+          "type": "string"
+        },
+        "rawOptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "importOrdinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "firstInputPage": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastInputPage": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstInputLine": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastInputLine": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repairs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "originalNumber",
+        "sourceLabels",
+        "rawStem",
+        "caseText",
+        "rawOptions",
+        "importOrdinal",
+        "firstInputPage",
+        "lastInputPage",
+        "firstInputLine",
+        "lastInputLine",
+        "repairs"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "representativeOccurrenceId": {
+          "type": "string"
+        },
+        "occurrenceList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/occurrence"
+          }
+        },
+        "kind": {
+          "enum": [
+            "single_best",
+            "true_false",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "supported_direct",
+            "supported_inferred",
+            "unsupported",
+            "review",
+            "pending",
+            "manual_override"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unassessed"
+          ]
+        },
+        "confidenceReasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chapterIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chapterPath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "otherChapterPaths": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "importOrdinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proof": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/proof"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partialSpanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optionJudgments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/optionJudgment"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          }
+        },
+        "selectedOptionIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "platformIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        }
+      },
+      "required": [
+        "id",
+        "representativeOccurrenceId",
+        "occurrenceList",
+        "kind",
+        "status",
+        "reasons",
+        "confidence",
+        "confidenceReasons",
+        "chapterIds",
+        "chapterPath",
+        "otherChapterPaths",
+        "anchor",
+        "importOrdinal",
+        "proof",
+        "partialSpanIds",
+        "optionJudgments",
+        "overrides",
+        "selectedOptionIndex",
+        "platformIndex",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "direct": {
+          "type": "boolean"
+        },
+        "necessarySpanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additionalSpanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "questionPremises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "maxItems": 2
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "direct",
+        "necessarySpanIds",
+        "additionalSpanIds",
+        "questionPremises",
+        "steps",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "override": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "previousStatus": {
+          "enum": [
+            "supported_direct",
+            "supported_inferred",
+            "unsupported",
+            "review",
+            "pending",
+            "manual_override"
+          ]
+        },
+        "newStatus": {
+          "enum": [
+            "supported_direct",
+            "supported_inferred",
+            "unsupported",
+            "review",
+            "pending",
+            "manual_override"
+          ]
+        },
+        "oldDecisionDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "newDecisionDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "spanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "reviewer",
+        "timestamp",
+        "reason",
+        "previousStatus",
+        "newStatus",
+        "oldDecisionDigest",
+        "newDecisionDigest",
+        "spanIds"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "widened": {
+          "type": "boolean"
+        },
+        "incomplete": {
+          "type": "boolean"
+        },
+        "searchLimits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "queriesRun": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "widened",
+        "incomplete",
+        "searchLimits",
+        "queriesRun"
+      ],
+      "additionalProperties": false
+    },
+    "fragment": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "inputPage": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputLine": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "inputPage",
+        "inputLine",
+        "text",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "optionJudgment": {
+      "type": "object",
+      "properties": {
+        "optionIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "judgment": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "unknown"
+          ]
+        },
+        "spanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "optionIndex",
+        "judgment",
+        "spanIds",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "spanIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "premiseIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "previousStepIndices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "spanIds",
+        "premiseIds",
+        "previousStepIndices"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineRank": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "page",
+        "lineRank"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

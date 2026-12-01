@@ -1,0 +1,2 @@
+input_file,original_question_id,gold_status,answer_given_by_book,chapter_path,physical_pdf_pages,line_or_quote,last_necessary_pdf_page,ordering_note,reviewer,decision_note
+ANATOMY_MCQ.json,1,supported_direct,Articular,Part I: Anatomy > Chapter 1: Skeletal system,10,Articular cartilages covering bones,10,Use list introduction and articular item,spot-verified,Independently derived from book text
